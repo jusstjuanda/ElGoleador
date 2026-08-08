@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 7b8a6aad2dfd5074b8dc95050a986220
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8395375261582514181
+    second: jaguares_0
+  - first:
+      213: 8793709032035680656
+    second: jaguares_1
+  - first:
+      213: 101149537507770918
+    second: jaguares_2
+  - first:
+      213: -6780605677133317782
+    second: jaguares_3
+  - first:
+      213: 211706263551630351
+    second: jaguares_4
+  - first:
+      213: -4294480046858337420
+    second: jaguares_5
+  - first:
+      213: 3343625853472469403
+    second: jaguares_6
+  - first:
+      213: 1840480241845450897
+    second: jaguares_7
+  - first:
+      213: -5673517346968613058
+    second: jaguares_8
+  - first:
+      213: 840529898254954300
+    second: jaguares_9
+  - first:
+      213: -6748650695849240085
+    second: jaguares_10
+  - first:
+      213: -9100625384281354586
+    second: jaguares_11
+  - first:
+      213: -5891143295676329992
+    second: jaguares_12
+  - first:
+      213: -5444244972221524844
+    second: jaguares_13
+  - first:
+      213: -8532404800591464277
+    second: jaguares_14
+  - first:
+      213: 5782860778761050405
+    second: jaguares_15
+  - first:
+      213: 2227669911187784123
+    second: jaguares_16
+  - first:
+      213: -5303400299619055526
+    second: jaguares_17
+  - first:
+      213: 5254687823416250771
+    second: jaguares_18
+  - first:
+      213: 7155321266146311804
+    second: jaguares_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jaguares_0
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 660
+        width: 73
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5085abed15d528470800000000000000
+      internalID: 8395375261582514181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_1
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 701
+        width: 77
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09181a806c7890a70800000000000000
+      internalID: 8793709032035680656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_2
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 721
+        width: 74
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622885ce7fa576100800000000000000
+      internalID: 101149537507770918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_3
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 721
+        width: 80
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69b874df0376e1a0800000000000000
+      internalID: -6780605677133317782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_4
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 703
+        width: 79
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c58bb99b120f200800000000000000
+      internalID: 211706263551630351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_5
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 674
+        width: 68
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47381088621f664c0800000000000000
+      internalID: -4294480046858337420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_6
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 635
+        width: 39
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91f90a9ff1f66e20800000000000000
+      internalID: 3343625853472469403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_7
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 210
+        width: 504
+        height: 486
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198b2575703ba8910800000000000000
+      internalID: 1840480241845450897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_8
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 640
+        width: 67
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f4be2580e9341b0800000000000000
+      internalID: -5673517346968613058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_9
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 674
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fe4983d792aab00800000000000000
+      internalID: 840529898254954300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_10
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 246
+        width: 65
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be996b0b2f9f752a0800000000000000
+      internalID: -6748650695849240085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_11
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 197
+        width: 68
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aec1002e6514b180800000000000000
+      internalID: -9100625384281354586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_12
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 193
+        width: 67
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ffc94c92647e3ea0800000000000000
+      internalID: -5891143295676329992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_13
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 234
+        width: 67
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4949788ea082274b0800000000000000
+      internalID: -5444244972221524844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_14
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 169
+        width: 53
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba878ec5a0fc69980800000000000000
+      internalID: -8532404800591464277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_15
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 142
+        width: 64
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52957974d39d04050800000000000000
+      internalID: 5782860778761050405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_16
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 131
+        width: 63
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb18c254bf54aee10800000000000000
+      internalID: 2227669911187784123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_17
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 131
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58818fa6898666b0800000000000000
+      internalID: -5303400299619055526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_18
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 143
+        width: 61
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391db402cb66ce840800000000000000
+      internalID: 5254687823416250771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jaguares_19
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 162
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ef272f7cecc4360800000000000000
+      internalID: 7155321266146311804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jaguares_0: 8395375261582514181
+      jaguares_1: 8793709032035680656
+      jaguares_10: -6748650695849240085
+      jaguares_11: -9100625384281354586
+      jaguares_12: -5891143295676329992
+      jaguares_13: -5444244972221524844
+      jaguares_14: -8532404800591464277
+      jaguares_15: 5782860778761050405
+      jaguares_16: 2227669911187784123
+      jaguares_17: -5303400299619055526
+      jaguares_18: 5254687823416250771
+      jaguares_19: 7155321266146311804
+      jaguares_2: 101149537507770918
+      jaguares_3: -6780605677133317782
+      jaguares_4: 211706263551630351
+      jaguares_5: -4294480046858337420
+      jaguares_6: 3343625853472469403
+      jaguares_7: 1840480241845450897
+      jaguares_8: -5673517346968613058
+      jaguares_9: 840529898254954300
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
