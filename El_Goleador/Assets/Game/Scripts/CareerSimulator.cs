@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -29,6 +30,10 @@ public class CareerSimulator : MonoBehaviour
     public GameObject panelCarrera;
     public GameObject panelMercado;
     public GameObject panelPretemporada;
+
+    [Header("RESUMEN FINAL DE CARRERA")]
+    public GameObject panelResumenCarrera;
+    public TMP_Text resumenCarreraText;
 
 
     // =========================================================
@@ -134,6 +139,7 @@ public class CareerSimulator : MonoBehaviour
     private PlayerStats stats;
 
     private string playerName = "Jugador";
+
     private int age = 16;
 
     private ClubData clubActual;
@@ -161,37 +167,56 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 9. DATOS INTERNOS DE PRETEMPORADA
+    // 9. PRETEMPORADA
     // =========================================================
-
-    // 0 = Ritmo
-    // 1 = Tiro
-    // 2 = Pase
-    // 3 = Defensa
-    // 4 = Físico
 
     private int[] atributosPretemporada = new int[4];
 
-    // IMPORTANTE:
-    // Este array NO aparece en el Inspector.
-    // Guarda los números de mejora.
     private int[] valoresMejoraPretemporada = new int[4];
 
 
     // =========================================================
-    // 10. START
+    // 10. HISTORIAL DE EQUIPOS
+    // =========================================================
+
+    [System.Serializable]
+    private class HistorialEquipo
+    {
+        public string nombreEquipo;
+        public int temporadas;
+    }
+
+    private List<HistorialEquipo> historialEquipos =
+        new List<HistorialEquipo>();
+
+
+    // =========================================================
+    // 11. CONTROL DE CARRERA
+    // =========================================================
+
+    private bool carreraTerminada = false;
+
+    // La carrera comienza a los 16.
+    // La última temporada será la de los 37.
+    private const int EDAD_FINAL = 37;
+
+
+    // =========================================================
+    // 12. START
     // =========================================================
 
     private void Start()
     {
         ConfigurarBotones();
+
         PrepararDropdownEquipos();
+
         MostrarPantallaInicio();
     }
 
 
     // =========================================================
-    // 11. CONFIGURAR BOTONES
+    // 13. CONFIGURAR BOTONES
     // =========================================================
 
     private void ConfigurarBotones()
@@ -225,7 +250,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // BOTONES PRETEMPORADA
+        // PRETEMPORADA
         // -----------------------------------------------------
 
         if (botonesPretemporada != null)
@@ -255,7 +280,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // BOTONES MERCADO
+        // MERCADO
         // -----------------------------------------------------
 
         if (botonesMercado != null)
@@ -286,7 +311,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 12. DROPDOWN DE EQUIPOS
+    // 14. DROPDOWN
     // =========================================================
 
     private void PrepararDropdownEquipos()
@@ -317,7 +342,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 13. INICIAR CARRERA
+    // 15. INICIAR CARRERA
     // =========================================================
 
     public void IniciarCarrera()
@@ -351,6 +376,11 @@ public class CareerSimulator : MonoBehaviour
             playerName = "Jugador";
         }
 
+
+        // -----------------------------------------------------
+        // EQUIPO INICIAL
+        // -----------------------------------------------------
+
         int indiceEquipo = 0;
 
         if (equipoDropdown != null)
@@ -370,7 +400,17 @@ public class CareerSimulator : MonoBehaviour
         clubActual =
             clubes[indiceEquipo];
 
+
+        // -----------------------------------------------------
+        // EDAD
+        // -----------------------------------------------------
+
         age = 16;
+
+
+        // -----------------------------------------------------
+        // ESTADISTICAS INICIALES
+        // -----------------------------------------------------
 
         stats = new PlayerStats
         {
@@ -380,6 +420,11 @@ public class CareerSimulator : MonoBehaviour
             defensa = Random.Range(40, 76),
             fisico = Random.Range(45, 76)
         };
+
+
+        // -----------------------------------------------------
+        // REINICIAR ESTADISTICAS
+        // -----------------------------------------------------
 
         partidosTemporada = 0;
         golesTemporada = 0;
@@ -395,6 +440,30 @@ public class CareerSimulator : MonoBehaviour
 
         popularidad = 50;
 
+        carreraTerminada = false;
+
+
+        // -----------------------------------------------------
+        // REINICIAR HISTORIAL
+        // -----------------------------------------------------
+
+        historialEquipos.Clear();
+
+
+        // -----------------------------------------------------
+        // OCULTAR RESUMEN
+        // -----------------------------------------------------
+
+        if (panelResumenCarrera != null)
+        {
+            panelResumenCarrera.SetActive(false);
+        }
+
+
+        // -----------------------------------------------------
+        // ACTUALIZAR
+        // -----------------------------------------------------
+
         ActualizarPantallaCarrera();
 
         MostrarPantallaCarrera();
@@ -404,14 +473,25 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 14. SIMULAR TEMPORADA
+    // 16. SIMULAR TEMPORADA
     // =========================================================
 
     private void SimularTemporada()
     {
-        // -----------------------------------------------------
+        if (carreraTerminada)
+            return;
+
+
+        // =====================================================
+        // REGISTRAR TEMPORADA EN EL EQUIPO
+        // =====================================================
+
+        RegistrarTemporadaEquipo();
+
+
+        // =====================================================
         // PARTIDOS
-        // -----------------------------------------------------
+        // =====================================================
 
         float rendimientoFisico =
             (stats.ritmo +
@@ -437,67 +517,25 @@ public class CareerSimulator : MonoBehaviour
             );
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // GOLES
-        // -----------------------------------------------------
+        // =====================================================
 
-        float probabilidadGolPorPartido =
-            Mathf.Lerp(
-                0.04f,
-                0.30f,
-                stats.tiro / 100f
-            );
-
-        golesTemporada = 0;
-
-        for (
-            int i = 0;
-            i < partidosTemporada;
-            i++
-        )
-        {
-            if (
-                Random.value <
-                probabilidadGolPorPartido
-            )
-            {
-                golesTemporada++;
-            }
-        }
+        golesTemporada =
+            CalcularGolesTemporada();
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // ASISTENCIAS
-        // -----------------------------------------------------
+        // =====================================================
 
-        float probabilidadAsistenciaPorPartido =
-            Mathf.Lerp(
-                0.03f,
-                0.25f,
-                stats.pase / 100f
-            );
-
-        asistenciasTemporada = 0;
-
-        for (
-            int i = 0;
-            i < partidosTemporada;
-            i++
-        )
-        {
-            if (
-                Random.value <
-                probabilidadAsistenciaPorPartido
-            )
-            {
-                asistenciasTemporada++;
-            }
-        }
+        asistenciasTemporada =
+            CalcularAsistenciasTemporada();
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // RENDIMIENTO
-        // -----------------------------------------------------
+        // =====================================================
 
         float rendimientoOfensivo =
             (stats.tiro * 0.45f) +
@@ -516,9 +554,9 @@ public class CareerSimulator : MonoBehaviour
             );
 
 
-        // -----------------------------------------------------
-        // PROBABILIDADES
-        // -----------------------------------------------------
+        // =====================================================
+        // PROBABILIDADES DE TITULOS
+        // =====================================================
 
         float probLiga =
             Mathf.Clamp(
@@ -548,9 +586,9 @@ public class CareerSimulator : MonoBehaviour
             );
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // LIGA
-        // -----------------------------------------------------
+        // =====================================================
 
         bool campeonLiga =
             Random.value * 100f <
@@ -574,9 +612,9 @@ public class CareerSimulator : MonoBehaviour
         }
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // COPA
-        // -----------------------------------------------------
+        // =====================================================
 
         bool campeonCopa =
             Random.value * 100f <
@@ -593,9 +631,9 @@ public class CareerSimulator : MonoBehaviour
             );
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // LIBERTADORES
-        // -----------------------------------------------------
+        // =====================================================
 
         bool campeonLibertadores =
             Random.value * 100f <
@@ -612,9 +650,9 @@ public class CareerSimulator : MonoBehaviour
             );
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // POPULARIDAD
-        // -----------------------------------------------------
+        // =====================================================
 
         int rendimientoPopularidad =
             golesTemporada * 2 +
@@ -632,9 +670,9 @@ public class CareerSimulator : MonoBehaviour
             );
 
 
-        // -----------------------------------------------------
+        // =====================================================
         // TOTALES
-        // -----------------------------------------------------
+        // =====================================================
 
         totalPartidos +=
             partidosTemporada;
@@ -646,20 +684,280 @@ public class CareerSimulator : MonoBehaviour
             asistenciasTemporada;
 
 
-        // -----------------------------------------------------
-        // ACTUALIZAR PANTALLA
-        // -----------------------------------------------------
+        // =====================================================
+        // MOSTRAR RESULTADOS
+        // =====================================================
 
         ActualizarPantallaCarrera(
             posicionLiga,
             resultadoCopa,
             resultadoLibertadores
         );
+
+
+        // =====================================================
+        // COMPROBAR FINAL DE CARRERA
+        // =====================================================
+
+        if (age >= EDAD_FINAL)
+        {
+            FinalizarCarrera();
+
+            return;
+        }
     }
 
 
     // =========================================================
-    // 15. RESULTADO COPA
+    // 17. CALCULAR GOLES
+    // =========================================================
+
+    private int CalcularGolesTemporada()
+    {
+        /*
+         * La producción depende principalmente de:
+         *
+         * - Partidos jugados
+         * - TIRO
+         * - RITMO
+         *
+         * Un jugador con 80 de tiro tendrá una producción
+         * mucho mayor que uno con 50.
+         *
+         * Usamos una distribución de Poisson para que haya
+         * variación natural entre temporadas.
+         */
+
+        float tiroNormalizado =
+            Mathf.Clamp01(
+                stats.tiro / 99f
+            );
+
+        float ritmoNormalizado =
+            Mathf.Clamp01(
+                stats.ritmo / 99f
+            );
+
+
+        // -----------------------------------------------------
+        // GOLES ESPERADOS POR PARTIDO
+        // -----------------------------------------------------
+
+        // Con 1 de tiro:
+        // aproximadamente 0.08 goles/partido
+        //
+        // Con 99 de tiro:
+        // aproximadamente 1.20 goles/partido
+
+        float golesPorPartido =
+            Mathf.Lerp(
+                0.08f,
+                1.20f,
+                tiroNormalizado
+            );
+
+
+        // El ritmo ayuda, pero menos que el tiro.
+
+        golesPorPartido *=
+            Mathf.Lerp(
+                0.85f,
+                1.15f,
+                ritmoNormalizado
+            );
+
+
+        // -----------------------------------------------------
+        // GOLES ESPERADOS
+        // -----------------------------------------------------
+
+        float golesEsperados =
+            partidosTemporada *
+            golesPorPartido;
+
+
+        // -----------------------------------------------------
+        // VARIACIÓN
+        // -----------------------------------------------------
+
+        // El rendimiento puede variar aproximadamente ±20%.
+
+        golesEsperados *=
+            Random.Range(
+                0.80f,
+                1.20f
+            );
+
+
+        int goles =
+            Poisson(golesEsperados);
+
+
+        return Mathf.Max(
+            0,
+            goles
+        );
+    }
+
+
+    // =========================================================
+    // 18. CALCULAR ASISTENCIAS
+    // =========================================================
+
+    private int CalcularAsistenciasTemporada()
+    {
+        /*
+         * Las asistencias funcionan igual:
+         *
+         * - Más partidos = más oportunidades.
+         * - Más PASE = muchas más asistencias.
+         * - El ritmo también ayuda ligeramente.
+         */
+
+        float paseNormalizado =
+            Mathf.Clamp01(
+                stats.pase / 99f
+            );
+
+        float ritmoNormalizado =
+            Mathf.Clamp01(
+                stats.ritmo / 99f
+            );
+
+
+        // -----------------------------------------------------
+        // ASISTENCIAS POR PARTIDO
+        // -----------------------------------------------------
+
+        float asistenciasPorPartido =
+            Mathf.Lerp(
+                0.05f,
+                0.75f,
+                paseNormalizado
+            );
+
+
+        // El ritmo ayuda un poco.
+
+        asistenciasPorPartido *=
+            Mathf.Lerp(
+                0.90f,
+                1.15f,
+                ritmoNormalizado
+            );
+
+
+        // -----------------------------------------------------
+        // ASISTENCIAS ESPERADAS
+        // -----------------------------------------------------
+
+        float asistenciasEsperadas =
+            partidosTemporada *
+            asistenciasPorPartido;
+
+
+        // -----------------------------------------------------
+        // VARIACIÓN
+        // -----------------------------------------------------
+
+        asistenciasEsperadas *=
+            Random.Range(
+                0.80f,
+                1.20f
+            );
+
+
+        int asistencias =
+            Poisson(
+                asistenciasEsperadas
+            );
+
+
+        return Mathf.Max(
+            0,
+            asistencias
+        );
+    }
+
+
+    // =========================================================
+    // 19. DISTRIBUCION DE POISSON
+    // =========================================================
+
+    private int Poisson(float lambda)
+    {
+        if (lambda <= 0f)
+            return 0;
+
+        float limite =
+            Mathf.Exp(-lambda);
+
+        float producto = 1f;
+
+        int k = 0;
+
+        do
+        {
+            k++;
+
+            producto *= Random.value;
+
+        } while (
+            producto > limite &&
+            k < 200
+        );
+
+        return k - 1;
+    }
+
+
+    // =========================================================
+    // 20. REGISTRAR EQUIPO
+    // =========================================================
+
+    private void RegistrarTemporadaEquipo()
+    {
+        if (clubActual == null)
+            return;
+
+        string nombre =
+            clubActual.nombre;
+
+        for (
+            int i = 0;
+            i < historialEquipos.Count;
+            i++
+        )
+        {
+            if (
+                historialEquipos[i]
+                    .nombreEquipo == nombre
+            )
+            {
+                historialEquipos[i]
+                    .temporadas++;
+
+                return;
+            }
+        }
+
+
+        HistorialEquipo nuevo =
+            new HistorialEquipo();
+
+        nuevo.nombreEquipo =
+            nombre;
+
+        nuevo.temporadas = 1;
+
+        historialEquipos.Add(
+            nuevo
+        );
+    }
+
+
+    // =========================================================
+    // 21. RESULTADO COPA
     // =========================================================
 
     private string GenerarResultadoCopa(
@@ -703,7 +1001,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 16. RESULTADO LIBERTADORES
+    // 22. RESULTADO LIBERTADORES
     // =========================================================
 
     private string GenerarResultadoLibertadores(
@@ -747,7 +1045,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 17. ACTUALIZAR PANTALLA CARRERA
+    // 23. ACTUALIZAR PANTALLA CARRERA
     // =========================================================
 
     private void ActualizarPantallaCarrera()
@@ -876,11 +1174,14 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 18. ABRIR MERCADO
+    // 24. ABRIR MERCADO
     // =========================================================
 
     private void AbrirMercado()
     {
+        if (carreraTerminada)
+            return;
+
         GenerarMercado();
 
         MostrarPantallaMercado();
@@ -888,7 +1189,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 19. GENERAR MERCADO
+    // 25. GENERAR MERCADO
     // =========================================================
 
     private void GenerarMercado()
@@ -925,7 +1226,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // MEZCLAR EQUIPOS
+        // MEZCLAR
         // -----------------------------------------------------
 
         for (
@@ -952,7 +1253,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // COMPLETAR 4 OPCIONES
+        // COMPLETAR
         // -----------------------------------------------------
 
         for (
@@ -978,7 +1279,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // MOSTRAR LAS 4 OPCIONES
+        // MOSTRAR
         // -----------------------------------------------------
 
         for (
@@ -991,9 +1292,7 @@ public class CareerSimulator : MonoBehaviour
                 clubesMercado[i];
 
 
-            // -------------------------------------------------
             // ESCUDO
-            // -------------------------------------------------
 
             if (
                 escudosMercado != null &&
@@ -1008,9 +1307,7 @@ public class CareerSimulator : MonoBehaviour
             }
 
 
-            // -------------------------------------------------
             // NOMBRE
-            // -------------------------------------------------
 
             if (
                 nombresMercado != null &&
@@ -1025,9 +1322,7 @@ public class CareerSimulator : MonoBehaviour
             }
 
 
-            // -------------------------------------------------
             // SALARIO
-            // -------------------------------------------------
 
             if (
                 salariosMercado != null &&
@@ -1056,7 +1351,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 20. CALCULAR SALARIO
+    // 26. SALARIO
     // =========================================================
 
     private int CalcularSalario()
@@ -1119,13 +1414,16 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 21. ELEGIR EQUIPO DEL MERCADO
+    // 27. ELEGIR EQUIPO DEL MERCADO
     // =========================================================
 
     private void ElegirEquipoMercado(
         int indice
     )
     {
+        if (carreraTerminada)
+            return;
+
         if (
             indice < 0 ||
             indice >= clubesMercado.Length
@@ -1151,15 +1449,11 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 22. GENERAR OPCIONES DE PRETEMPORADA
+    // 28. GENERAR PRETEMPORADA
     // =========================================================
 
     private void GenerarOpcionesPretemporada()
     {
-        // -----------------------------------------------------
-        // ASEGURAR ARRAYS
-        // -----------------------------------------------------
-
         if (
             atributosPretemporada == null ||
             atributosPretemporada.Length != 4
@@ -1186,22 +1480,23 @@ public class CareerSimulator : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             atributosPretemporada[i] = -1;
+
             valoresMejoraPretemporada[i] = 0;
         }
 
 
         // -----------------------------------------------------
-        // ESTADISTICAS DISPONIBLES
+        // ESTADISTICAS
         // -----------------------------------------------------
 
         List<int> estadisticasDisponibles =
             new List<int>
             {
-                0, // Ritmo
-                1, // Tiro
-                2, // Pase
-                3, // Defensa
-                4  // Físico
+                0,
+                1,
+                2,
+                3,
+                4
             };
 
 
@@ -1233,7 +1528,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // CREAR 4 OPCIONES
+        // CREAR OPCIONES
         // -----------------------------------------------------
 
         for (int i = 0; i < 4; i++)
@@ -1247,7 +1542,7 @@ public class CareerSimulator : MonoBehaviour
 
 
         // -----------------------------------------------------
-        // MOSTRAR EN UNITY
+        // MOSTRAR
         // -----------------------------------------------------
 
         for (int i = 0; i < 4; i++)
@@ -1259,9 +1554,7 @@ public class CareerSimulator : MonoBehaviour
                 valoresMejoraPretemporada[i];
 
 
-            // -------------------------------------------------
             // NOMBRE ESTADISTICA
-            // -------------------------------------------------
 
             if (
                 estadisticasPretemporada != null &&
@@ -1276,9 +1569,7 @@ public class CareerSimulator : MonoBehaviour
             }
 
 
-            // -------------------------------------------------
             // MEJORA
-            // -------------------------------------------------
 
             if (
                 mejorasPretemporada != null &&
@@ -1293,9 +1584,7 @@ public class CareerSimulator : MonoBehaviour
         }
 
 
-        // -----------------------------------------------------
         // EDAD
-        // -----------------------------------------------------
 
         if (pretemporadaTituloText != null)
         {
@@ -1305,9 +1594,7 @@ public class CareerSimulator : MonoBehaviour
         }
 
 
-        // -----------------------------------------------------
         // MEDIA
-        // -----------------------------------------------------
 
         if (pretemporadaMediaText != null)
         {
@@ -1318,7 +1605,7 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 23. NOMBRE DE ESTADISTICA
+    // 29. NOMBRE ESTADISTICA
     // =========================================================
 
     private string ObtenerNombreEstadistica(
@@ -1348,13 +1635,16 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 24. ELEGIR ENTRENAMIENTO
+    // 30. ELEGIR ENTRENAMIENTO
     // =========================================================
 
     private void ElegirEntrenamiento(
         int indice
     )
     {
+        if (carreraTerminada)
+            return;
+
         if (
             indice < 0 ||
             indice >= 4
@@ -1363,26 +1653,14 @@ public class CareerSimulator : MonoBehaviour
             return;
         }
 
-        if (
-            atributosPretemporada == null ||
-            valoresMejoraPretemporada == null
-        )
-        {
-            return;
-        }
-
-
         int atributo =
             atributosPretemporada[indice];
 
         int mejora =
             valoresMejoraPretemporada[indice];
 
-
         if (atributo < 0)
-        {
             return;
-        }
 
 
         // -----------------------------------------------------
@@ -1475,7 +1753,198 @@ public class CareerSimulator : MonoBehaviour
 
 
     // =========================================================
-    // 25. CAMBIO DE PANTALLAS
+    // 31. FINALIZAR CARRERA
+    // =========================================================
+
+    private void FinalizarCarrera()
+    {
+        carreraTerminada = true;
+
+
+        // -----------------------------------------------------
+        // CREAR RESUMEN
+        // -----------------------------------------------------
+
+        StringBuilder resumen =
+            new StringBuilder();
+
+
+        
+
+
+        // -----------------------------------------------------
+        // AÑOS DE CARRERA
+        // -----------------------------------------------------
+
+        int temporadasJugadas =
+            0;
+
+        for (
+            int i = 0;
+            i < historialEquipos.Count;
+            i++
+        )
+        {
+            temporadasJugadas +=
+                historialEquipos[i]
+                    .temporadas;
+        }
+
+        resumen.AppendLine(
+            "AÑOS DE CARRERA: " +
+            temporadasJugadas
+        );
+
+        resumen.AppendLine("");
+
+
+        // -----------------------------------------------------
+        // EQUIPOS
+        // -----------------------------------------------------
+
+        resumen.AppendLine(
+            "EQUIPOS"
+        );
+
+        resumen.AppendLine(
+            "--------------------"
+        );
+
+        for (
+            int i = 0;
+            i < historialEquipos.Count;
+            i++
+        )
+        {
+            resumen.AppendLine(
+                historialEquipos[i]
+                    .nombreEquipo +
+                ": " +
+                historialEquipos[i]
+                    .temporadas +
+                " años"
+            );
+        }
+
+        resumen.AppendLine("");
+
+
+        // -----------------------------------------------------
+        // TITULOS
+        // -----------------------------------------------------
+
+        resumen.AppendLine(
+            "TITULOS"
+        );
+
+        resumen.AppendLine(
+            "--------------------"
+        );
+
+        resumen.AppendLine(
+            "LIGAS GANADAS: " +
+            titulosLiga
+        );
+
+        resumen.AppendLine(
+            "COPAS GANADAS: " +
+            titulosCopa
+        );
+
+        resumen.AppendLine(
+            "LIBERTADORES GANADAS: " +
+            titulosLibertadores
+        );
+
+        resumen.AppendLine("");
+
+
+        // -----------------------------------------------------
+        // ESTADISTICAS
+        // -----------------------------------------------------
+
+        resumen.AppendLine(
+            "ESTADISTICAS DE CARRERA"
+        );
+
+        resumen.AppendLine(
+            "--------------------"
+        );
+
+        resumen.AppendLine(
+            "PARTIDOS: " +
+            totalPartidos
+        );
+
+        resumen.AppendLine(
+            "GOLES: " +
+            totalGoles
+        );
+
+        resumen.AppendLine(
+            "ASISTENCIAS: " +
+            totalAsistencias
+        );
+
+        resumen.AppendLine("");
+
+
+        // -----------------------------------------------------
+        // ULTIMA MEDIA
+        // -----------------------------------------------------
+
+        resumen.AppendLine(
+            "MEDIA FINAL: " +
+            stats.Overall
+        );
+
+        resumen.AppendLine(
+            "RITMO: " +
+            stats.ritmo
+        );
+
+        resumen.AppendLine(
+            "TIRO: " +
+            stats.tiro
+        );
+
+        resumen.AppendLine(
+            "PASE: " +
+            stats.pase
+        );
+
+        resumen.AppendLine(
+            "DEFENSA: " +
+            stats.defensa
+        );
+
+        resumen.AppendLine(
+            "FISICO: " +
+            stats.fisico
+        );
+
+
+        // -----------------------------------------------------
+        // PONER TEXTO
+        // -----------------------------------------------------
+
+        if (resumenCarreraText != null)
+        {
+            resumenCarreraText.text =
+                resumen.ToString();
+        }
+
+
+        // -----------------------------------------------------
+        // MOSTRAR PANEL
+        // -----------------------------------------------------
+
+        MostrarPantallaResumen();
+    }
+
+
+    // =========================================================
+    // 32. CAMBIO DE PANTALLAS
     // =========================================================
 
     private void OcultarTodasLasPantallas()
@@ -1498,6 +1967,11 @@ public class CareerSimulator : MonoBehaviour
         if (panelPretemporada != null)
         {
             panelPretemporada.SetActive(false);
+        }
+
+        if (panelResumenCarrera != null)
+        {
+            panelResumenCarrera.SetActive(false);
         }
     }
 
@@ -1542,6 +2016,17 @@ public class CareerSimulator : MonoBehaviour
         if (panelPretemporada != null)
         {
             panelPretemporada.SetActive(true);
+        }
+    }
+
+
+    private void MostrarPantallaResumen()
+    {
+        OcultarTodasLasPantallas();
+
+        if (panelResumenCarrera != null)
+        {
+            panelResumenCarrera.SetActive(true);
         }
     }
 }
