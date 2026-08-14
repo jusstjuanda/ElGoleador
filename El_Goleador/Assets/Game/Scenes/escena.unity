@@ -3137,8 +3137,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 350}
-  m_SizeDelta: {x: 800, y: 200}
+  m_AnchoredPosition: {x: -56, y: 157.37}
+  m_SizeDelta: {x: 610.8091, y: 104.6597}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &551178007
 MonoBehaviour:
@@ -3160,7 +3160,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: El Goleador
+  m_text: El Mister
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3187,7 +3187,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 133.5
+  m_fontSize: 93.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4079,7 +4079,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 45.6
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5513,7 +5513,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 33.1
   m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6136,7 +6136,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 33.1
   m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6536,6 +6536,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 955216970}
   m_CullTransparentMesh: 1
+--- !u!1 &962419424
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 962419426}
+  - component: {fileID: 962419427}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &962419426
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962419424}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 309.95593, y: 141.20534, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &962419427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962419424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a748e4381431334d943e53de088b90d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  nombreArchivoJson: liga_betplay_jugadores
+  ligaCompleta: []
+  clubDelJugador:
+    nombre: 
+    ciudad: 
+    estadio: 
+    dt: 
+    jugadores: []
+  dt:
+    nombre: DT
+    clubActual: 
+    prestigio: 50
+    aniosExperiencia: 0
+    contratoAniosRestantes: 1
+    titulosLiga: 0
+    titulosCopa: 0
+    titulosLibertadores: 0
+    objetivoTemporada: Evitar el descenso
 --- !u!1 &968343682
 GameObject:
   m_ObjectHideFlags: 0
@@ -7289,8 +7351,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -300}
-  m_SizeDelta: {x: 400, y: 200}
+  m_AnchoredPosition: {x: -0.0000019073, y: -128}
+  m_SizeDelta: {x: 321.0463, y: 56.9896}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1134038242
 MonoBehaviour:
@@ -8123,8 +8185,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -264, y: 0}
-  m_SizeDelta: {x: 800, y: 100}
+  m_AnchoredPosition: {x: -148.89, y: -33}
+  m_SizeDelta: {x: 397.783, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1237655458
 MonoBehaviour:
@@ -8317,6 +8379,7 @@ GameObject:
   - component: {fileID: 1264807666}
   - component: {fileID: 1264807665}
   - component: {fileID: 1264807664}
+  - component: {fileID: 1264807668}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -8412,6 +8475,29 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1264807668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264807663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dd749f0c2ac29e439a34828cda1755d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIController
+  panelCrearDT: {fileID: 0}
+  inputNombreDT: {fileID: 0}
+  dropdownEquipo: {fileID: 0}
+  botonEmpezar: {fileID: 0}
+  panelPartido: {fileID: 0}
+  textoResultado: {fileID: 0}
+  textoPrestigio: {fileID: 0}
+  botonSiguientePartido: {fileID: 0}
+  panelPretemporada: {fileID: 0}
+  botonesOpcionesEntrenamiento: []
+  textosOpcionesEntrenamiento: []
 --- !u!1 &1313424607
 GameObject:
   m_ObjectHideFlags: 0
@@ -10673,7 +10759,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 33.1
   m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -10764,8 +10850,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 454, y: 0}
-  m_SizeDelta: {x: 400, y: 100}
+  m_AnchoredPosition: {x: 212, y: -33}
+  m_SizeDelta: {x: 213.7884, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1624377088
 MonoBehaviour:
@@ -13102,8 +13188,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 125.84}
-  m_SizeDelta: {x: 1000, y: 100}
+  m_AnchoredPosition: {x: -36, y: 37.6}
+  m_SizeDelta: {x: 605.448, y: 75.1996}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2064604032
 MonoBehaviour:
@@ -13153,7 +13239,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36.3
+  m_fontSize: 22
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -13429,3 +13515,4 @@ SceneRoots:
   - {fileID: 1264807667}
   - {fileID: 1643139331}
   - {fileID: 320104795}
+  - {fileID: 962419426}
